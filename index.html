@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин Одягу</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="nav-logo">Магазин Одягу</div>
+      <ul class="nav-links">
+        <li><a href="#hot-offers">Гарячі пропозиції</a></li>
+        <li><a href="#news">Новини</a></li>
+        <li><a href="#products">Товари</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+      </ul>
+       <input type="text" class="nav-search-input" placeholder="Пошук...">
+       <button class="nav-auth-trigger">Вхід</button>
+       <button class="cart-trigger" id="cart-trigger" aria-label="Відкрити кошик">
+         🛒 <span class="cart-count-badge" id="cart-count-badge">0</span>
+       </button>
+     </nav>
+  </header>
+
+  <main>
+    <section id="hot-offers" aria-label="Гарячі пропозиції">
+      <h2>Гарячі пропозиції</h2>
+      <div class="carousel" aria-roledescription="carousel" aria-label="Акційні пропозиції">
+        <div class="carousel-track" aria-live="polite" aria-atomic="false"></div>
+        <div class="carousel-controls">
+          <button class="carousel-prev" aria-label="Попередній слайд">&#8249;</button>
+          <div class="carousel-indicators" role="tablist" aria-label="Слайди"></div>
+          <button class="carousel-next" aria-label="Наступний слайд">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2>Новини</h2>
+      <ul class="news-list" id="news-list"></ul>
+    </section>
+
+    <section id="products">
+      <h2>Товари</h2>
+      <div class="sort-price-row" id="sort-price-row">
+       <select id="sort-select" class="sort-select">
+           <option value="default">За замовчуванням</option>
+           <option value="name-asc">Назва А→Я</option>
+           <option value="name-desc">Назва Я→А</option>
+           <option value="price-asc">Ціна: менша спочатку</option>
+           <option value="price-desc">Ціна: більша спочатку</option>
+         </select>
+         <input type="text" id="filter-keyword" class="filter-keyword" placeholder="Пошук товарів...">
+         <input type="number" id="price-min" class="price-min" placeholder="Мін ₴" min="0">
+         <input type="number" id="price-max" class="price-max" placeholder="Макс ₴" min="0">
+         <span class="filter-error" id="filter-error"></span>
+      </div>
+      <div class="filter-panel" id="filter-panel"></div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section id="gallery" aria-label="Галерея">
+      <h2>Галерея</h2>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="gallery-actions">
+        <button class="gallery-load-more btn btn-outline" id="gallery-load-more">Завантажити ще</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Магазин Одягу. Всі права захищені.</p>
+  </footer>
+
+  <dialog id="auth-modal" aria-labelledby="auth-modal-title" aria-modal="true">
+    <div class="modal-header">
+      <h2 id="auth-modal-title">Вхід до акаунту</h2>
+      <button class="modal-close" id="auth-modal-close" aria-label="Закрити">&times;</button>
+    </div>
+    <form class="auth-form" id="auth-form" novalidate>
+      <div class="form-group">
+        <label for="auth-email">Email</label>
+        <input type="email" id="auth-email" name="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="auth-password">Пароль</label>
+        <input type="password" id="auth-password" name="password" placeholder="••••••••" required>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Увійти</button>
+        <button type="button" class="btn btn-outline" id="auth-register-tab">Зареєструватись</button>
+      </div>
+      <p class="auth-hint" style="display:none; color: var(--color-accent); font-size: var(--font-size-sm);"></p>
+    </form>
+  </dialog>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Кошик" hidden>
+    <div class="cart-header">
+      <h2>Кошик</h2>
+      <button class="cart-close" aria-label="Закрити кошик">&times;</button>
+    </div>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-footer">
+      <p class="cart-total">Разом: <span id="cart-total-amount">₴0</span></p>
+      <button class="btn btn-outline cart-clear" id="cart-clear">Очистити кошик</button>
+    </div>
+  </aside>
+   <div class="cart-overlay" id="cart-overlay" hidden></div>
+
+   <div class="subscription-banner" id="subscription-banner" hidden>
+     <div class="subscription-content">
+       <h3>Підпишись на розсилку</h3>
+       <p>Отримуй ексклюзивні пропозиції та новини першим!</p>
+       <input type="email" class="subscription-email" placeholder="your@email.com">
+       <div class="subscription-actions">
+         <button class="subscription-accept btn btn-primary">Підписатись</button>
+         <button class="subscription-decline btn btn-outline">Відхилити</button>
+       </div>
+     </div>
+    </div>
+    <div class="subscription-toast" id="subscription-toast" hidden>Дякуємо за підписку!</div>
+
+    <dialog id="promo-modal" class="promo-modal" aria-labelledby="promo-modal-title">
+      <div class="promo-modal-content">
+        <h2 id="promo-modal-title">Спеціальна пропозиція!</h2>
+        <p>Отримайте знижку 20% на перше замовлення. Використовуйте промокод <strong>WELCOME20</strong> при оформленні.</p>
+      <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22200%22%20viewBox%3D%220%200%20400%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231a1a1a%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23e74c3c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23bg)%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Segoe%20UI%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2230%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3ESpecial%20Offer%3C/text%3E%3C/svg%3E" alt="Спеціальна пропозиція" loading="lazy">
+        <button class="promo-close-btn btn btn-primary" id="promo-close-btn" disabled>Закрити (5)</button>
+      </div>
+    </dialog>
+
+    <div class="floating-promo" id="floating-promo">
+      <button class="floating-promo-close" id="floating-promo-close" aria-label="Закрити рекламу">&times;</button>
+      <p>🎁 Знижка 15% для нових клієнтів!</p>
+      <a href="#products" class="btn btn-accent">Переглянути товари</a>
+    </div>
+    <button class="scroll-top-btn btn" id="scroll-top-btn" aria-label="Прокрутити вгору" hidden>&#8679;</button>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
