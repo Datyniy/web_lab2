@@ -24,7 +24,7 @@ function parseDimensionsFromUrl(url) {
 function normalizeCollectionImages(collection, labelKey) {
   collection.forEach((item, index) => {
     const imageUrl = item.imageUrl;
-    if (typeof imageUrl !== 'string' || !imageUrl.includes('loremflickr.com')) {
+    if (typeof imageUrl !== 'string') {
       return;
     }
 
@@ -159,7 +159,7 @@ export const products = [
     type: "Футболка",
     price: 350,
     description: "Комфортна чорна футболка з логотипом бренду. Виготовлена зі 100% бавовни.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=201",
+    imageUrl: "images/чорна футболка с лого.webp",
     inStock: true
   },
   {
@@ -169,7 +169,7 @@ export const products = [
     type: "Джинси",
     price: 1200,
     description: "Класичні сині джинси прямого крою. Ідеальні для будь-якого закладу та випадку.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=202",
+    imageUrl: "images/чоловічі штани класичні.webp",
     inStock: true
   },
   {
@@ -179,7 +179,7 @@ export const products = [
     type: "Куртка",
     price: 2800,
     description: "Стильна сіра куртка-бомбер з високоякісної тканини. Зручна та теплих.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=203",
+    imageUrl: "images/бомбер сірий ч.webp",
     inStock: true
   },
   {
@@ -189,7 +189,7 @@ export const products = [
     type: "Светр",
     price: 950,
     description: "Елегантний білий светр з V-вирізом для офісу або вільного часу.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=204",
+    imageUrl: "images/білий светр з в вирізом.jpg",
     inStock: false
   },
   {
@@ -199,7 +199,7 @@ export const products = [
     type: "Рубашка",
     price: 780,
     description: "Комфортна коричнева рубашка в смужку для офісного стилю.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=205",
+    imageUrl: "images/коричнева рубашка чоловіча.jpg",
     inStock: true
   },
   {
@@ -209,7 +209,7 @@ export const products = [
     type: "Блузка",
     price: 890,
     description: "Ніжна рожева блузка з елегантним кружевом по рукавам.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=206",
+    imageUrl: "images/ж рожева блузка.webp",
     inStock: true
   },
   {
@@ -219,7 +219,7 @@ export const products = [
     type: "Плаття",
     price: 3500,
     description: "Розкішне чорне вечірнє плаття з декоративною фіранкою.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=207",
+    imageUrl: "images/ж чорне пляття.jpeg",
     inStock: true
   },
   {
@@ -229,7 +229,7 @@ export const products = [
     type: "Сукня",
     price: 1400,
     description: "Елегантна сіра трикотажна сукня міні-довжини для рубцевого стилю.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=208",
+    imageUrl: "images/сіра трикотажна сукня.jpg",
     inStock: true
   },
   {
@@ -239,7 +239,7 @@ export const products = [
     type: "Куртка",
     price: 2200,
     description: "Класична світла джинсова куртка, яка ніколи не вийде з моди.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=209",
+    imageUrl: "images/джинсова куртка ж.webp",
     inStock: true
   },
   {
@@ -249,17 +249,17 @@ export const products = [
     type: "Светр",
     price: 2100,
     description: "М'який бордовий светр з кашеміру для холодних днів.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=210",
+    imageUrl: "images/Бордовий кашеміровий светр.jpg",
     inStock: false
   },
   {
     id: 11,
-    name: "Дитячі різнокольорові шорти",
+    name: "Дитячі різнokольорові шорти",
     category: "Дитяче",
     type: "Шорти",
     price: 420,
     description: "Зручні детські шорти з яскравим кольоровим малюнком.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=211",
+    imageUrl: "images/Дитячі різнокольорові шорти.webp",
     inStock: true
   },
   {
@@ -269,7 +269,7 @@ export const products = [
     type: "Светр",
     price: 580,
     description: "Симпатичний рожевий светр з деталями лисячих вушок для малюків.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=212",
+    imageUrl: "images/Дитячий розовий светр з вушками.jpeg",
     inStock: true
   },
   {
@@ -279,7 +279,7 @@ export const products = [
     type: "Кросівки",
     price: 750,
     description: "Спортивні кросівки для активних дітей з хорошою амортизацією.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=213",
+    imageUrl: "images/Дитячі змішані кросівки.webp",
     inStock: true
   },
   {
@@ -288,8 +288,8 @@ export const products = [
     category: "Дитяче",
     type: "Куртка",
     price: 1100,
-    description: "Водонепроникна синя куртка-дощовик для дітей будь-якої погоди.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=214",
+    description: "Водонепроникна синя куртка-дощoвик для дітей будь-якої погоди.",
+    imageUrl: "images/Дитяча синя куртка-дощовик.webp",
     inStock: true
   },
   {
@@ -299,7 +299,7 @@ export const products = [
     type: "Джинси",
     price: 650,
     description: "Зручні білі джинси для дітей з еластичним поясом.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=215",
+    imageUrl: "images/Дитячі білі джинси.jpeg",
     inStock: false
   },
   {
@@ -309,17 +309,17 @@ export const products = [
     type: "Пояс",
     price: 450,
     description: "Класичний шкіряний коричневий пояс для будь-якого комплекту.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=216",
+    imageUrl: "images/Шкіряний коричневий пояс.webp",
     inStock: true
   },
   {
     id: 17,
-    name: "Вовняна чорна шапка-бере",
+    name: "Вовняна чорна шапка-берет",
     category: "Аксесуари",
     type: "Шапка",
     price: 380,
     description: "М'яка вовняна чорна шапка-бере для зимового сезону.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=217",
+    imageUrl: "images/Вовняна чорна шапка-бере.jpeg",
     inStock: true
   },
   {
@@ -329,7 +329,7 @@ export const products = [
     type: "Шарф",
     price: 520,
     description: "Теплий сірий шарф з якісної шерсті для холодного клімату.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=218",
+    imageUrl: "images/Сірий шерстяний шарф.jpg",
     inStock: true
   },
   {
@@ -339,7 +339,7 @@ export const products = [
     type: "Рукавиці",
     price: 290,
     description: "Теплі спортивні рукавиці чорного кольору для зимового спорту.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=219",
+    imageUrl: "images/Рукавиці спортивні чорні .webp",
     inStock: true
   },
   {
@@ -349,7 +349,7 @@ export const products = [
     type: "Сумка",
     price: 1500,
     description: "Стильна плетена сумка на плече для повсякденного використання.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=220",
+    imageUrl: "images/Плетена сумка на плече.webp",
     inStock: true
   },
   {
@@ -359,7 +359,7 @@ export const products = [
     type: "Кросівки",
     price: 1800,
     description: "Сучасні чорні спортивні кросівки для активного способу життя.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=221",
+    imageUrl: "images/Чоловічі чорні кросівки.jpg",
     inStock: true
   },
   {
@@ -369,7 +369,7 @@ export const products = [
     type: "Аксесуари",
     price: 2600,
     description: "Елегантна вечірна сумка з замшевої тканини для офіційних заходів.",
-    imageUrl: "https://loremflickr.com/400/500/fashion,clothing?lock=222",
+    imageUrl: "images/Жіноча вечірна сумка.jpg",
     inStock: true
   }
 ];
@@ -377,7 +377,7 @@ export const products = [
 export const gallery = [
   {
     id: 1,
-    title: "Колекція Літо 2024",
+    title: "Колекція Літо 2026",
     description: "Яскраві та легкі речі для літнього сезону. Натуральні матеріали та зручний крій.",
     imageUrl: "https://loremflickr.com/600/400/fashion,clothing?lock=301",
     category: "Летніе"
@@ -476,5 +476,5 @@ export const gallery = [
 ];
 
 normalizeCollectionImages(offers, 'title');
-normalizeCollectionImages(products, 'name');
+// normalizeCollectionImages(products, 'name');
 normalizeCollectionImages(gallery, 'title');
