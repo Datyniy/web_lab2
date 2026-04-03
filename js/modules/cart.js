@@ -123,6 +123,14 @@ const closeDrawer = () => {
   if (overlay) overlay.setAttribute('hidden', '');
 };
 
+ const submitBtn = document.getElementById('cart-submit');
+
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      alert('Замовлення відправлено!');
+    });
+  }  
+
 const setupEventListeners = () => {
   const trigger = document.getElementById('cart-trigger');
   const closeBtn = document.querySelector('.cart-close');

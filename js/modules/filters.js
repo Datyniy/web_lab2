@@ -22,7 +22,6 @@ export function initFilters() {
   };
 
   keywordInput.addEventListener('input', handleDebounced);
-  priceMin.addEventListener('input', handleDebounced);
   priceMax.addEventListener('input', handleDebounced);
   sortSelect.addEventListener('change', () => applyFiltersAndSort({ resetPage: true }));
 }

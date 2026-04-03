@@ -42,7 +42,17 @@
 
     <section id="news">
       <h2>Новини</h2>
-      <ul class="news-list" id="news-list"></ul>
+      <div class="news-layout">
+        <aside class="news-sidebar">
+        <ul class="news-list" id="news-list"></ul>
+        <button id="news-more-btn" class="news-more-btn">Більше</button>
+        </aside>
+
+        <div class="news-detail" id="news-detail">
+          <h3>Оберіть новину</h3>
+          <p>Натисніть на заголовок новини, щоб переглянути її повний текст.</p>
+        </div>
+      </div>
     </section>
 
     <section id="products">
@@ -107,7 +117,10 @@
     <ul class="cart-items" id="cart-items"></ul>
     <div class="cart-footer">
       <p class="cart-total">Разом: <span id="cart-total-amount">₴0</span></p>
-      <button class="btn btn-outline cart-clear" id="cart-clear">Очистити кошик</button>
+      <div class="cart-footer-actions"></div>
+        <button  id="cart-clear">Очистити кошик</button>
+        <button id="cart-submit" >Відправити замовлення</button>
+      </div>
     </div>
   </aside>
    <div class="cart-overlay" id="cart-overlay" hidden></div>
