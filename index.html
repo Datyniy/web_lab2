@@ -74,6 +74,32 @@
       <div class="product-grid" id="product-grid"></div>
     </section>
 
+    <section id="charts" class="charts-section" aria-label="Аналітика пропозицій">
+      <h2>Аналітика пропозицій</h2>
+      <div class="chart-controls">
+        <label class="chart-control-label">
+          Тип графіка
+          <select id="chart-type-select" class="sort-select">
+            <option value="bar">Стовпчикова діаграма</option>
+            <option value="pie">Кругова діаграма</option>
+            <option value="line">Лінійний графік</option>
+          </select>
+        </label>
+
+        <label class="chart-control-label">
+          Вибірка даних
+          <select id="chart-data-select" class="sort-select">
+            <option value="category">За категоріями</option>
+            <option value="type">За типами товарів</option>
+            <option value="stock">За наявністю</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart-card">
+        <canvas id="myChart"></canvas>
+      </div>
+    </section>
+
     <section id="gallery" aria-label="Галерея">
       <h2>Галерея</h2>
       <div class="gallery-grid" id="gallery-grid"></div>
@@ -82,6 +108,10 @@
       </div>
     </section>
   </main>
+
+  <div>
+    <canvas id="myChart"></canvas>
+  </div>
 
   <footer>
     <p>&copy; 2024 Магазин Одягу. Всі права захищені.</p>
@@ -154,6 +184,9 @@
     </div>
     <button class="scroll-top-btn btn" id="scroll-top-btn" aria-label="Прокрутити вгору" hidden>&#8679;</button>
 
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script type="module" src="js/main.js"></script>
 </body>
 </html>

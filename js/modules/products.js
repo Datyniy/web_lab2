@@ -145,6 +145,7 @@ export function renderProducts(filtered, options = {}) {
     noResults.className = 'no-results';
     noResults.textContent = 'Товарів не знайдено';
     grid.appendChild(noResults);
+    dispatchProductsFiltered(filtered);
     renderPagination(totalPages, false);
     return;
   }
@@ -189,7 +190,14 @@ export function renderProducts(filtered, options = {}) {
     grid.appendChild(card);
   });
 
+  dispatchProductsFiltered(filtered);
   renderPagination(totalPages, true);
+}
+
+function dispatchProductsFiltered(filtered) {
+  document.dispatchEvent(new CustomEvent('productsFiltered', {
+    detail: { products: filtered }
+  }));
 }
 
 function handleAddToCart(product) {

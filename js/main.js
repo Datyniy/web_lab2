@@ -14,6 +14,7 @@ async function bootstrap() {
     { name: 'cart', path: './modules/cart.js', init: 'initCart' },
     { name: 'news', path: './modules/news.js', init: 'initNews' },
     { name: 'subscription', path: './modules/subscription.js', init: 'initSubscription' },
+    { name: 'chart', path: './modules/chart.js', init: 'initChart' },
     { name: 'products', path: './modules/products.js', init: 'initProducts' },
     { name: 'filters', path: './modules/filters.js', init: 'initFilters' },
     { name: 'promoModal', path: './modules/promoModal.js', init: 'initPromoModal' },
