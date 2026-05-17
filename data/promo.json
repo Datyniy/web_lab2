@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "title": "Весняний розпродаж!",
+    "description": "Знижки до 50% на обрані товари лише до кінця місяця!",
+    "imageUrl": "https://loremflickr.com/800/400/fashion,clothing?lock=201"
+  },
+  {
+    "id": 2,
+    "title": "Безкоштовна доставка",
+    "description": "Оформіть замовлення на суму від 1500 грн та отримайте безкоштовну доставку!",
+    "imageUrl": "https://loremflickr.com/800/400/fashion,clothing?lock=202"
+  }
+]

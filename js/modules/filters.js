@@ -1,5 +1,4 @@
-import { products } from '../data.js';
-import { renderProducts } from './products.js';
+import { getProductsState, renderProducts } from './products.js';
 
 let currentCategory = 'all';
 let debounceTimer = null;
@@ -22,6 +21,7 @@ export function initFilters() {
   };
 
   keywordInput.addEventListener('input', handleDebounced);
+  priceMin.addEventListener('input', handleDebounced);
   priceMax.addEventListener('input', handleDebounced);
   sortSelect.addEventListener('change', () => applyFiltersAndSort({ resetPage: true }));
 }
@@ -45,7 +45,7 @@ export function applyFiltersAndSort(options = {}) {
 
   errorSpan.textContent = '';
 
-  let filtered = products.slice();
+  let filtered = getProductsState().slice();
 
   if (currentCategory !== 'all') {
     filtered = filtered.filter(p => p.category === currentCategory);

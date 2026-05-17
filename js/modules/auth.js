@@ -1,3 +1,74 @@
+import { apiLogin, apiRegister } from './apiClient.js';
+import { saveAuth, clearAuth, getUser, isLoggedIn } from './authState.js';
+
+const LOCAL_USERS_KEY = 'local_users';
+const ADMIN_USER = {
+  username: 'admin',
+  password: 'Admin123',
+  email: 'admin@admin.com',
+  isAdmin: true,
+};
+
+function getLocalUsers() {
+  try {
+    const raw = localStorage.getItem(LOCAL_USERS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalUsers(users) {
+  try {
+    localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+  } catch {
+    // ignore storage issues
+  }
+}
+
+function ensureAdminUser() {
+  const users = getLocalUsers();
+  const hasAdmin = users.some((u) => u.email === ADMIN_USER.email || u.username === ADMIN_USER.username);
+  if (!hasAdmin) {
+    users.push(ADMIN_USER);
+    saveLocalUsers(users);
+  }
+}
+
+function loginLocal(username, password) {
+  const users = getLocalUsers();
+  const found = users.find((u) => u.username === username && u.password === password);
+  if (!found) return null;
+  return {
+    token: `local-token-${Date.now()}`,
+    user: {
+      username: found.username,
+      email: found.email || '',
+      phone: found.phone || '',
+      isAdmin: Boolean(found.isAdmin),
+    },
+  };
+}
+
+function registerLocal(username, password, email = '') {
+  const users = getLocalUsers();
+  if (users.some((u) => u.username === username)) {
+    throw new Error('Користувач з таким логіном уже існує');
+  }
+  if (users.some((u) => u.email === email)) {
+    throw new Error('Користувач з таким email уже існує');
+  }
+
+  const user = { username, password, email, phone: '', isAdmin: false };
+  users.push(user);
+  saveLocalUsers(users);
+
+  return {
+    token: `local-token-${Date.now()}`,
+    user: { username, email, phone: '', isAdmin: false },
+  };
+}
+
 export function initAuth() {
   const authModal = document.querySelector('#auth-modal');
   const authTrigger = document.querySelector('.nav-auth-trigger');
@@ -12,7 +83,24 @@ export function initAuth() {
     return;
   }
 
+  ensureAdminUser();
+
+  function syncAuthUi() {
+    const user = getUser();
+    authTrigger.textContent = user ? `Кабінет: ${user.username}` : 'Вхід';
+  }
+
+  syncAuthUi();
+  document.addEventListener('authChanged', syncAuthUi);
+
+  window.isLoggedIn = isLoggedIn;
+
   authTrigger.addEventListener('click', function () {
+    if (isLoggedIn()) {
+      document.dispatchEvent(new CustomEvent('openCabinet'));
+      return;
+    }
+
     authModal.classList.add('open');
     authHint.style.display = 'none';
     authHint.textContent = '';
@@ -46,7 +134,7 @@ export function initAuth() {
     return hasSmallLetter && hasBigLetter && hasNumber;
   }
 
-  loginForm.addEventListener('submit', function (event) {
+  loginForm.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     const login = loginForm.querySelector('input[name="login"]').value.trim();
@@ -57,15 +145,48 @@ export function initAuth() {
       return;
     }
 
-    showMessage('Авторизацію пройдено успішно');
+    try {
+      let result = null;
+      try {
+        const apiResult = await apiLogin({ username: login, password });
+        const username = apiResult?.user?.username || login;
+        const userEmail = apiResult?.user?.email || '';
+        result = {
+          token: apiResult?.token || `api-token-${Date.now()}`,
+          user: {
+            username,
+            email: userEmail,
+            phone: '',
+            isAdmin: username === ADMIN_USER.username,
+          },
+        };
+      } catch {
+        result = loginLocal(login, password);
+      }
+
+      if (!result) {
+        showMessage('Авторизацію не пройдено. Невірний логін або пароль.');
+        return;
+      }
+
+      saveAuth(result.token, result.user);
+      syncAuthUi();
+      authModal.classList.remove('open');
+      showMessage('Авторизацію пройдено успішно');
+      document.dispatchEvent(new CustomEvent('authChanged'));
+    } catch (err) {
+      showMessage(err.message || 'Помилка авторизації');
+    }
   });
 
-  registerForm.addEventListener('submit', function (event) {
+  registerForm.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     const login = registerForm.querySelector('input[name="login"]').value.trim();
+    const email = registerForm.querySelector('input[name="email"]').value.trim();
     const password = registerForm.querySelector('input[name="password"]').value.trim();
     const repeatPassword = registerForm.querySelector('input[name="repeatPassword"]').value.trim();
+    const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
     const errors = [];
 
@@ -75,6 +196,14 @@ export function initAuth() {
 
     if (login !== '' && login.length < 3) {
       errors.push('Логін має містити не менше 3 символів');
+    }
+
+    if (email === '') {
+      errors.push('Введіть email');
+    }
+
+    if (email !== '' && !isEmailValid) {
+      errors.push('Введіть коректний email');
     }
 
     if (password === '') {
@@ -102,6 +231,35 @@ export function initAuth() {
       return;
     }
 
-    showMessage('Реєстрацію пройдено успішно');
+    try {
+      let result = null;
+      try {
+        const apiResult = await apiRegister({ username: login, password, email });
+        result = {
+          token: apiResult?.token || `api-token-${Date.now()}`,
+          user: { username: login, email, phone: '', isAdmin: false },
+        };
+      } catch {
+        result = registerLocal(login, password, email);
+      }
+
+      saveAuth(result.token, result.user);
+      syncAuthUi();
+      authModal.classList.remove('open');
+      showMessage('Реєстрацію пройдено успішно');
+      document.dispatchEvent(new CustomEvent('authChanged'));
+    } catch (err) {
+      showMessage(err.message || 'Помилка реєстрації');
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'l') {
+      if (!isLoggedIn()) return;
+      clearAuth();
+      syncAuthUi();
+      document.dispatchEvent(new CustomEvent('authChanged'));
+      showMessage('Вихід виконано');
+    }
   });
 }

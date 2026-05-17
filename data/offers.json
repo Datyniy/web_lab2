@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "title": "Літня колекція зі знижкою 30%",
+    "description": "Отримайте 30% знижку на всю літню колекцію одягу. Якісний матеріал за найменшою ціною!",
+    "discount": 30,
+    "imageUrl": "https://loremflickr.com/800/400/fashion,clothing?lock=101",
+    "badge": "Гарячий"
+  },
+  {
+    "id": 2,
+    "title": "Весняні тренди 2024",
+    "description": "Оновіть гардероб новими весняними трендами. Яскраві кольори та сучасний дизайн!",
+    "discount": 20,
+    "imageUrl": "https://loremflickr.com/800/400/fashion,clothing?lock=102",
+    "badge": "Новинка"
+  }
+]

@@ -1,6 +1,6 @@
-function runInit(name, initFn) {
+async function runInit(name, initFn) {
   try {
-    initFn();
+    await initFn();
   } catch (error) {
     console.error(`[init:${name}]`, error);
   }
@@ -9,6 +9,7 @@ function runInit(name, initFn) {
 async function bootstrap() {
   const modules = [
     { name: 'auth', path: './modules/auth.js', init: 'initAuth' },
+    { name: 'cabinet', path: './modules/cabinet.js', init: 'initCabinet' },
     { name: 'carousel', path: './modules/carousel.js', init: 'initCarousel' },
     { name: 'gallery', path: './modules/gallery.js', init: 'initGallery' },
     { name: 'cart', path: './modules/cart.js', init: 'initCart' },
@@ -27,7 +28,7 @@ async function bootstrap() {
       const module = await import(moduleConfig.path);
       const initFn = module[moduleConfig.init];
       if (typeof initFn === 'function') {
-        runInit(moduleConfig.name, initFn);
+        await runInit(moduleConfig.name, initFn);
       }
     } catch (error) {
       console.error(`[module:${moduleConfig.name}]`, error);

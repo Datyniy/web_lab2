@@ -1,10 +1,11 @@
-import { offers } from '../data.js';
+import { getOffers } from './dataLoader.js';
 
-export function initCarousel() {
+export async function initCarousel() {
   const track = document.querySelector('.carousel-track');
   const indicatorsContainer = document.querySelector('.carousel-indicators');
   const prevBtn = document.querySelector('.carousel-prev');
   const nextBtn = document.querySelector('.carousel-next');
+  const offers = await getOffers();
 
   if (!track || !offers.length) return;
 

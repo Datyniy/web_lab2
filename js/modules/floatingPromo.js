@@ -1,6 +1,15 @@
-export function initFloatingPromo() {
+import { getPromoItems } from './dataLoader.js';
+
+export async function initFloatingPromo() {
   const promo = document.getElementById('floating-promo');
   if (!promo) return;
+
+  const promoItems = await getPromoItems();
+  const secondPromo = promoItems[1] || promoItems[0];
+  if (secondPromo) {
+    const textEl = promo.querySelector('p');
+    if (textEl) textEl.textContent = `🎁 ${secondPromo.title}`;
+  }
 
   const SHOW_RATIO = 0.2;
   const DOCK_RATIO = 0.45;

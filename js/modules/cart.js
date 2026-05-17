@@ -1,3 +1,5 @@
+import { isLoggedIn } from './authState.js';
+
 const STORAGE_KEY = 'clothingCart';
 
 let cartState = [];
@@ -127,9 +129,24 @@ const closeDrawer = () => {
 
   if (submitBtn) {
     submitBtn.addEventListener('click', () => {
+        if (!isLoggedIn()) {
+        // Try to open login modal if available
+        const authModal = document.querySelector('#auth-modal');
+        if (authModal) {
+          authModal.classList.add('open');
+          const authHint = document.querySelector('.auth-hint');
+          if (authHint) {
+            authHint.style.display = 'block';
+              authHint.textContent = 'Щоб оформити замовлення, увійдіть або зареєструйтесь.';
+          }
+        } else {
+            alert('Щоб оформити замовлення, увійдіть або зареєструйтесь.');
+        }
+        return;
+      }
       alert('Замовлення відправлено!');
     });
-  }  
+  }
 
 const setupEventListeners = () => {
   const trigger = document.getElementById('cart-trigger');

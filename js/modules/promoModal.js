@@ -1,8 +1,25 @@
-export function initPromoModal() {
+import { getPromoItems } from './dataLoader.js';
+
+export async function initPromoModal() {
   const promoModal = document.getElementById('promo-modal');
   const closeBtn = document.getElementById('promo-close-btn');
 
   if (!promoModal || !closeBtn) return;
+
+  const promoItems = await getPromoItems();
+  const firstPromo = promoItems[0];
+  if (firstPromo) {
+    const titleEl = promoModal.querySelector('#promo-modal-title');
+    const descEl = promoModal.querySelector('p');
+    const imgEl = promoModal.querySelector('img');
+
+    if (titleEl) titleEl.textContent = firstPromo.title;
+    if (descEl) descEl.textContent = firstPromo.description;
+    if (imgEl) {
+      imgEl.src = firstPromo.imageUrl;
+      imgEl.alt = firstPromo.title;
+    }
+  }
 
   const getSessionItem = (key) => {
     try {

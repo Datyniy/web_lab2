@@ -1,9 +1,10 @@
-import { news } from '../data.js';
+import { getNews } from './dataLoader.js';
 
-export function initNews() {
+export async function initNews() {
   const newsList = document.getElementById('news-list');
   const newsDetail = document.getElementById('news-detail');
   const moreBtn = document.getElementById('news-more-btn');
+  const news = await getNews();
 
   if (!newsList || !newsDetail || !moreBtn) return;
 

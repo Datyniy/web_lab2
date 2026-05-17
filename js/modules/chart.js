@@ -1,3 +1,5 @@
+import { isAdmin } from './authState.js';
+
 let chartInstance = null;
 let currentProducts = [];
 
@@ -5,9 +7,18 @@ export function initChart() {
   let canvas = document.getElementById('myChart');
   let chartTypeSelect = document.getElementById('chart-type-select');
   let chartDataSelect = document.getElementById('chart-data-select');
+  const chartsSection = document.getElementById('charts');
 
   if (!canvas || !chartTypeSelect || !chartDataSelect) {
     return;
+  }
+
+  if (chartsSection) {
+    const applyVisibility = () => {
+      chartsSection.hidden = !isAdmin();
+    };
+    applyVisibility();
+    document.addEventListener('authChanged', applyVisibility);
   }
 
   chartTypeSelect.addEventListener('change', function () {
@@ -142,14 +153,18 @@ function getChartData(products, dataType) {
       } else {
         name = 'Немає в наявності';
       }
+    } else if (dataType === 'popularity') {
+      name = item.name || 'Товар';
     } else {
       name = 'Невідомо';
     }
 
+    const value = dataType === 'popularity' ? Number(item.popularity || 0) : 1;
+
     if (groups[name]) {
-      groups[name] = groups[name] + 1;
+      groups[name] = groups[name] + value;
     } else {
-      groups[name] = 1;
+      groups[name] = value;
     }
   }
 
@@ -165,6 +180,8 @@ function getChartData(products, dataType) {
     title = 'Популярність пропозицій за типами товарів';
   } else if (dataType === 'stock') {
     title = 'Популярність пропозицій за наявністю';
+  } else if (dataType === 'popularity') {
+    title = 'Популярність товарів (за кількістю виборів)';
   }
 
   return {
